@@ -170,3 +170,66 @@ Stop the application:
 The application is deployed on AWS EC2. Frontend health, reverse proxy routing, backend health endpoints, and Docker network architecture have been verified.
 
 Further evidence and remaining assignment checks are tracked in `docs/evidence/`.
+
+## Kubernetes LoadBalancer and Ingress (Minikube)
+
+### 1. LoadBalancer
+
+The ShopLite frontend Service was configured with the Kubernetes LoadBalancer type.
+
+- Service: frontend
+- Type: LoadBalancer
+- Service Port: 8088
+- Target Port: 80
+
+Start the Minikube tunnel:
+
+```bash
+minikube tunnel
+Access the application:
+
+http://shoplite.test:8088
+
+### 2. NGINX Ingress
+
+The NGINX Ingress Controller was installed and configured to route HTTP traffic to the ShopLite frontend.
+
+**Ingress Configuration:**
+
+- Ingress Name: shoplite-ingress
+- Ingress Class: nginx
+- Host: shoplite.test
+- Path: /
+- Backend Service: frontend
+- Backend Service Port: 8088
+
+Configuration file:
+
+k8s/ingress.yaml
+
+### 3. Ingress Controller Access
+
+The Ingress Controller Service uses NodePort:
+
+- HTTP: 31301
+- HTTPS: 32096
+
+For local testing on Windows, port forwarding was used:
+
+kubectl port-forward -n ingress-nginx service/ingress-nginx-controller 8081:80
+
+Access the application:
+
+http://shoplite.test:8081
+
+### 4. Verification Commands
+
+kubectl get svc frontend
+kubectl get ingress
+kubectl get pods -n ingress-nginx
+
+### 5. Testing Result
+
+Both LoadBalancer and NGINX Ingress routing were successfully tested in the local Minikube environment.
+
+**Note:** These are local development configurations and do not provide public internet access.

@@ -190,14 +190,14 @@ Access the application:
 
 http://shoplite.test:8088
 
-### 2. NGINX Ingress
+### 2. traefik Ingress
 
-The NGINX Ingress Controller was installed and configured to route HTTP traffic to the ShopLite frontend.
+The traefik Ingress Controller was installed and configured to route HTTP traffic to the ShopLite frontend.
 
 **Ingress Configuration:**
 
 - Ingress Name: shoplite-ingress
-- Ingress Class: nginx
+- Ingress Class: traefik
 - Host: shoplite.test
 - Path: /
 - Backend Service: frontend
@@ -216,7 +216,7 @@ The Ingress Controller Service uses NodePort:
 
 For local testing on Windows, port forwarding was used:
 
-kubectl port-forward -n ingress-nginx service/ingress-nginx-controller 8081:80
+kubectl port-forward -n ingress-traefik service/ingress-traefik-controller 8081:80
 
 Access the application:
 
@@ -226,10 +226,10 @@ http://shoplite.test:8081
 
 kubectl get svc frontend
 kubectl get ingress
-kubectl get pods -n ingress-nginx
+kubectl get pods -n ingress-traefik
 
 ### 5. Testing Result
 
-Both LoadBalancer and NGINX Ingress routing were successfully tested in the local Minikube environment.
+Both LoadBalancer and traefik Ingress routing were successfully tested in the local Minikube environment.
 
 **Note:** These are local development configurations and do not provide public internet access.

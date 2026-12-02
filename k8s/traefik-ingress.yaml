@@ -1,0 +1,59 @@
+﻿apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: catalog-ingress
+  annotations:
+    traefik.ingress.kubernetes.io/router.middlewares: default-catalog-strip@kubernetescrd
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: shoplite.test
+      http:
+        paths:
+          - path: /api/catalog
+            pathType: Prefix
+            backend:
+              service:
+                name: catalog
+                port:
+                  number: 3000
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: inventory-ingress
+  annotations:
+    traefik.ingress.kubernetes.io/router.middlewares: default-inventory-strip@kubernetescrd
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: shoplite.test
+      http:
+        paths:
+          - path: /api/inventory
+            pathType: Prefix
+            backend:
+              service:
+                name: inventory
+                port:
+                  number: 8081
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: orders-ingress
+  annotations:
+    traefik.ingress.kubernetes.io/router.middlewares: default-orders-strip@kubernetescrd
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: shoplite.test
+      http:
+        paths:
+          - path: /api/orders
+            pathType: Prefix
+            backend:
+              service:
+                name: orders
+                port:
+                  number: 8082

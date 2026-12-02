@@ -28,9 +28,10 @@ kind: Service
 metadata:
   name: frontend
 spec:
-  type: ClusterIP
+  type: LoadBalancer
   selector:
     app: frontend
   ports:
-    - port: 80
+    - port: 8088
       targetPort: 80
+      protocol: TCP
